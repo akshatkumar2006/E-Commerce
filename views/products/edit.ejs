@@ -1,0 +1,58 @@
+<% layout('layouts/boilerplate') %> <%- include('../partials/navbar') %>
+
+<div class="row">
+    <div class="col-6 mx-auto mt-5 shadow p-4 rounded-3">
+        <form action="/product/<%= product._id %>?_method=PATCH" method="POST">
+            <div class="mb-3">
+                <label for="name">Name: </label>
+                <input
+                    type="text"
+                    class="form-control"
+                    name="name"
+                    id="name"
+                    placeholder="Name of Product"
+                    value="<%= product.name %>"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="price">Price: </label>
+                <input
+                    type="text"
+                    class="form-control"
+                    name="price"
+                    id="price"
+                    placeholder="Price of Product"
+                    value="<%= product.price %>"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="desc">Description: </label>
+                <textarea
+                    class="form-control"
+                    name="desc"
+                    id="desc"
+                    rows="5"
+                    placeholder="Description of product"
+                >
+<%= product.desc %></textarea
+                >
+            </div>
+            <div class="mb-3">
+                <label for="img">Image: </label>
+                <input
+                    type="text"
+                    class="form-control"
+                    name="img"
+                    id="img"
+                    placeholder="Image URL"
+                    value="<%= product.img %>"
+                />
+            </div>
+            <div class="mb-3 text-end">
+                <button type="submit" class="btn btn-sm btn-success">
+                    Edit Product
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
