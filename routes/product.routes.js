@@ -1,5 +1,6 @@
 const express = require("express");
 const Product = require("../models/Product.model");
+const Review = require("../models/Review.model");
 const router = express.Router(); // mini instance of express
 
 // read all products
@@ -22,7 +23,7 @@ router.post("/products", async (req, res) => {
 
 // show particular product
 router.get("/product/:id", async (req, res) => {
-    let product = await Product.findById(req.params.id);
+    let product = await Product.findById(req.params.id).populate("reviews");
     res.render("products/show", { product });
 });
 
@@ -42,7 +43,11 @@ router.patch("/product/:id", async (req, res) => {
 // deleting the product
 router.delete("/product/:id", async (req, res) => {
     const { id } = req.params;
-    const product = await Product.findByIdAndDelete(id);
+    // const product = await Product.findById(id);
+    // for (let reviewID of product.reviews) {
+    //     await Review.findByIdAndDelete(reviewID);
+    // }
+    await Product.findByIdAndDelete(id);
     res.redirect(`/products`);
 });
 

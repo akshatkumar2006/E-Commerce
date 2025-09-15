@@ -4,6 +4,7 @@ const env = require("dotenv").config();
 const connectDB = require("./config/dbConnect");
 const seedDB = require("./seed");
 const prductRoutes = require("./routes/product.routes");
+const reviewRoutes = require("./routes/review.routes");
 const ejsMate = require("ejs-mate");
 const methodOverride = require("method-override");
 
@@ -27,6 +28,7 @@ app.use(methodOverride("_method"));
 
 // routes
 app.use(prductRoutes);
+app.use(reviewRoutes);
 
 // seed the database
 // seedDB();

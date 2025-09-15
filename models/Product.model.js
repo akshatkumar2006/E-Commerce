@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const Review = require("./Review.model");
 const { Schema } = mongoose;
 
 const productSchema = new Schema(
@@ -34,7 +35,8 @@ const productSchema = new Schema(
     }
 );
 
-// middleware jo BTS mongodb operations karwane par use hota hai and iske andar pre nd post middleware hote hai which are basically used over the schema and before the model is js class.
+// middleware jo BTS mongodb operations karwane par use hota hai and iske andar pre nd
+// post middleware hote hai which are basically used over the schema and before the model is js class.
 
 productSchema.post("findOneAndDelete", async function (product) {
     if (product.reviews.length > 0) {
