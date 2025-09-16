@@ -2,7 +2,12 @@
 
 <div class="row">
     <div class="col-6 mx-auto mt-5 shadow p-4 rounded-3">
-        <form action="/product/<%= product._id %>?_method=PATCH" method="POST">
+        <form
+            action="/product/<%= product._id %>?_method=PATCH"
+            method="POST"
+            class="needs-validation"
+            novalidate
+        >
             <div class="mb-3">
                 <label for="name">Name: </label>
                 <input
@@ -12,7 +17,10 @@
                     id="name"
                     placeholder="Name of Product"
                     value="<%= product.name %>"
+                    required
                 />
+                <div class="valid-feedback">Looks good!</div>
+                <div class="invalid-feedback">Please enter the name field.</div>
             </div>
             <div class="mb-3">
                 <label for="price">Price: </label>
@@ -23,7 +31,12 @@
                     id="price"
                     placeholder="Price of Product"
                     value="<%= product.price %>"
+                    required
                 />
+                <div class="valid-feedback">Looks good!</div>
+                <div class="invalid-feedback">
+                    Please enter the price field.
+                </div>
             </div>
             <div class="mb-3">
                 <label for="desc">Description: </label>
@@ -33,9 +46,14 @@
                     id="desc"
                     rows="5"
                     placeholder="Description of product"
+                    required
                 >
 <%= product.desc %></textarea
                 >
+                <div class="valid-feedback">Looks good!</div>
+                <div class="invalid-feedback">
+                    Please enter the description field.
+                </div>
             </div>
             <div class="mb-3">
                 <label for="img">Image: </label>
@@ -46,7 +64,12 @@
                     id="img"
                     placeholder="Image URL"
                     value="<%= product.img %>"
+                    required
                 />
+                <div class="valid-feedback">Looks good!</div>
+                <div class="invalid-feedback">
+                    Please enter the Image URL field.
+                </div>
             </div>
             <div class="mb-3 text-end">
                 <button type="submit" class="btn btn-sm btn-success">
@@ -56,3 +79,30 @@
         </form>
     </div>
 </div>
+
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+    // iife imediately invoked function expression
+    (() => {
+        "use strict";
+
+        // Fetch all the forms we want to apply custom Bootstrap validation styles to
+        const forms = document.querySelectorAll(".needs-validation");
+
+        // Loop over them and prevent submission
+        Array.from(forms).forEach((form) => {
+            form.addEventListener(
+                "submit",
+                (event) => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+
+                    form.classList.add("was-validated");
+                },
+                false
+            );
+        });
+    })();
+</script>

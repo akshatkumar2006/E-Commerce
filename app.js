@@ -7,12 +7,20 @@ const prductRoutes = require("./routes/product.routes");
 const reviewRoutes = require("./routes/review.routes");
 const ejsMate = require("ejs-mate");
 const methodOverride = require("method-override");
+const flash = require("connect-flash");
+const session = require("express-session");
 
 // database connecton
 connectDB();
 
 const app = express();
 const PORT = process.env.PORT || 8080;
+
+let configSession = {
+    secret: "keyboard cat",
+    resave: false,
+    saveUninitialized: true,
+};
 
 // ejs
 app.engine("ejs", ejsMate);
@@ -25,6 +33,13 @@ app.use(express.static(path.join(__dirname, "public")));
 // middleware
 app.use(express.urlencoded({ extended: true })); // for parsing application/x-www-form-urlencoded
 app.use(methodOverride("_method"));
+app.use(session(configSession));
+app.use(flash());
+app.use((req, res, next) => {
+    res.locals.success = req.flash("success");
+    res.locals.error = req.flash("error");
+    next();
+});
 
 // routes
 app.use(prductRoutes);

@@ -1,6 +1,20 @@
-<% layout('layouts/boilerplate') %> <%- include('../partials/navbar') %>
+<% layout('layouts/boilerplate') %> <%- include('../partials/navbar') %> <%-
+include('../partials/flash') %>
 
 <div class="row mx-auto">
+    <!-- Displaying Flash -->
+    <!-- <p>DEBUG: <%= msg %></p> -->
+    <!-- <% if(msg && msg.length){ %>
+    <div class="rounded-0 alert alert-success" role="alert">
+        <strong><%= msg %></strong>
+        <button
+            type="button"
+            class="btn-close float-end"
+            data-bs-dismiss="alert"
+            aria-label="Close"
+        ></button>
+    </div>
+    <% } %> -->
     <div class="col-lg-6 my-3">
         <div class="card mx-auto shadow p-4" style="width: 25rem">
             <img src="<%= product.img %>" class="card-img-top" alt="" />
